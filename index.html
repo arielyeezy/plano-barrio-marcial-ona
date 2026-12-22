@@ -1447,15 +1447,10 @@
           const now = new Date().toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit' });
           badge.textContent = `Guardado ${now}`;
         }
-      } catch (err) {
-        console.warn('No se pudo guardar en localStorage:', err);
-        const badge = document.getElementById('lastSavedBadge');
-        if (badge) {
-          badge.textContent = 'Guardado IDB (límite LS)';
-        }
-        if (typeof showToast === 'function') {
-          showToast('Aviso: localStorage lleno, respaldado en IndexedDB. Usa Exportar HTML.');
-        }
+      } catch (_) {}
+
+      if (typeof window.guardarPlanoEnNube === 'function') {
+        window.guardarPlanoEnNube(snapshotObj);
       }
     }
 
